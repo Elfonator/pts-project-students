@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import sk.testlab.mobile.MobileConfig;
 
 /**
  * Small Appium helpers shared by screen objects and example tests
@@ -20,6 +21,11 @@ public final class MobileUi {
     public MobileUi(AndroidDriver driver, WebDriverWait wait) {
         this.driver = driver;
         this.wait = wait;
+    }
+
+    // Preferred entry: driver + timeout from {@link MobileConfig}
+    public static MobileUi create(AndroidDriver driver, MobileConfig config) {
+        return new MobileUi(driver, new WebDriverWait(driver, config.timeout));
     }
 
     public By id(String name) {
