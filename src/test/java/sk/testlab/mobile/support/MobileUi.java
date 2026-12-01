@@ -55,4 +55,17 @@ public final class MobileUi {
     public void waitUntilGone(String name) {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(id(name)));
     }
+
+    /**
+     * Scroll a scrollable container until the resource-id is in view, then wait until visible.
+     * Needed on long screens (e.g. order detail items below the fold).
+     */
+    public WebElement scrollToVisible(String name) {
+        String resourceId = ID_PREFIX + name;
+        String uiAutomator =
+                "new UiScrollable(new UiSelector().scrollable(true))"
+                        + ".scrollIntoView(new UiSelector().resourceId(\"" + resourceId + "\"))";
+        driver.findElement(AppiumBy.androidUIAutomator(uiAutomator));
+        return visible(name);
+    }
 }
