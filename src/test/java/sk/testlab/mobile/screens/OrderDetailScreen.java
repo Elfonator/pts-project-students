@@ -41,9 +41,9 @@ public final class OrderDetailScreen {
         return ui.visible("order_total").getText().replace('\u00a0', ' ').trim();
     }
 
-    // CLASS TODO - return quantity text for a line SKU
+    // CLASS TODO - return quantity text for a line SKU (items are lower on the screen → scroll)
     public String itemQuantity(String sku) {
-        // TODO: return ui.visible("order_quantity_" + skuToIdSuffix(sku)).getText().trim();
+        // TODO: return ui.scrollToVisible("order_quantity_" + skuToIdSuffix(sku)).getText().trim();
         throw new UnsupportedOperationException("TODO: itemQuantity");
     }
     public static String skuToIdSuffix(String sku) {
