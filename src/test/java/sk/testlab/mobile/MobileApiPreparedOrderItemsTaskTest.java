@@ -55,6 +55,7 @@ class MobileApiPreparedOrderItemsTaskTest {
         detail.waitUntilReady();
 
         // given helpers: detail.getOrderId(), getStatus(), getTotalCents(), itemQuantity(sku)
+        // itemQuantity must scroll (lines are below totals) — use ui.scrollToVisible(...), not only visible(...)
 
         // TODO A: assert orderId, status "created", total cents "8563"
         //         (same checks as the EXAMPLE)
