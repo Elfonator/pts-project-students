@@ -132,14 +132,100 @@
                 <version>3.5.3</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
+                    <!-- Empty report / zero tests is not a green pipeline. -->
                     <failIfNoTests>true</failIfNoTests>
                     <trimStackTrace>false</trimStackTrace>
                     <forkCount>1</forkCount>
                     <reuseForks>true</reuseForks>
                     <workingDirectory>${project.basedir}</workingDirectory>
+                    <excludes>
+                        <!-- Intentional red run only via -Psuite-demo-fail -->
+                        <exclude>**/api/ApiPipelineDemoFailTest.java</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <!-- Pipeline / CI suite selectors (see Jenkinsfile and scripts/pipeline-local.sh). -->
+    <profiles>
+        <profile>
+            <id>suite-api</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <includes>
+                                <include>**/api/*Test.java</include>
+                            </includes>
+                            <excludes>
+                                <exclude>**/api/ApiPipelineDemoFailTest.java</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>suite-demo-fail</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <includes>
+                                <include>**/api/ApiPipelineDemoFailTest.java</include>
+                            </includes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>suite-gui</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <!-- Curated examples only (skip unfinished homework / empty shells). -->
+                            <includes>
+                                <include>**/gui/StableCreateOrderTest.java</include>
+                                <include>**/gui/StableCancelOrderTest.java</include>
+                                <include>**/db/GuiDatabaseOrderTest.java</include>
+                            </includes>
+                            <systemPropertyVariables>
+                                <headless>true</headless>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>suite-mobile</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>mobile</groups>
+                            <includes>
+                                <include>**/mobile/*Test.java</include>
+                            </includes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>

@@ -36,3 +36,6 @@ build/
 ### Mac OS ###
 .DS_Store
 /config/test.properties
+
+### Local pipeline demo output (scripts/pipeline-local.sh) ###
+/pipeline-out/
